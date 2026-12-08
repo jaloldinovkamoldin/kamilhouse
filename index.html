@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Orzu House — uy va kvartiralarni topish, taqqoslash va ko‘rish uchun qulay platforma.">
+  <title>ORZU HOUSE — Uy-joy savdo platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-line">
+    <div class="container top-line-inner">
+      <span>Orzuingizdagi uy — bir qadam narida</span>
+      <span>☎ +998 90 123 45 67</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-icon">O</span>
+        <span>ORZU <b>HOUSE</b><small>UY-JOY PLATFORMASI</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+      <nav class="nav" id="nav">
+        <a href="#home">Bosh sahifa</a>
+        <a href="#properties">Uylar</a>
+        <a href="#services">Xizmatlar</a>
+        <a href="#about">Biz haqimizda</a>
+        <a href="#contact">Aloqa</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Tun-kun rejimi">☾</button>
+        <button class="btn btn-nav" id="openSell">Uy sotish</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">ORZU HOUSE — YANGI MANZILINGIZ</span>
+          <h1>O‘zingiz istagan <span>uyingizni</span> toping</h1>
+          <p>Yangi xonadon, shinam kvartira yoki oilaviy hovli — siz izlagan ko‘chmas mulk shu yerda.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#properties">Uylarni ko‘rish <span>→</span></a>
+            <button class="btn btn-outline" id="heroSell">Uyimni sotmoqchiman</button>
+          </div>
+          <div class="hero-numbers">
+            <div><strong>250+</strong><span>E'lonlar</span></div>
+            <div><strong>12+</strong><span>Hududlar</span></div>
+            <div><strong>24/7</strong><span>Qulay qidiruv</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom"><span>Yangi uy. Yangi hayot. Yangi imkoniyat.</span><span>01 / 03</span></div>
+    </section>
+
+    <section class="search-section">
+      <div class="container">
+        <div class="search-panel">
+          <div class="search-heading">
+            <div><span class="eyebrow">QIDIRUV</span><h2>Orzuingizdagi uyni izlang</h2></div>
+            <span class="search-note">O‘zingizga mos variantni tanlang</span>
+          </div>
+          <div class="search-fields">
+            <label>Hudud
+              <select id="locationFilter">
+                <option value="">Barcha hududlar</option>
+                <option value="Andijon">Andijon</option>
+                <option value="Toshkent">Toshkent</option>
+                <option value="Farg‘ona">Farg‘ona</option>
+                <option value="Namangan">Namangan</option>
+                <option value="Samarqand">Samarqand</option>
+                <option value="Buxoro">Buxoro</option>
+              </select>
+            </label>
+            <label>Uy turi
+              <select id="typeFilter">
+                <option value="">Barcha turlar</option>
+                <option value="Kvartira">Kvartira</option>
+                <option value="Hovli">Hovli</option>
+                <option value="Yangi uy">Yangi uy</option>
+                <option value="Villa">Villa</option>
+              </select>
+            </label>
+            <label>Maksimal narx
+              <select id="priceFilter">
+                <option value="">Narx chegarasi yo‘q</option>
+                <option value="50000">50 000 $ gacha</option>
+                <option value="80000">80 000 $ gacha</option>
+                <option value="120000">120 000 $ gacha</option>
+                <option value="200000">200 000 $ gacha</option>
+              </select>
+            </label>
+            <button class="btn search-btn" id="searchButton"><span>⌕</span> Qidirish</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section properties-section" id="properties">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">SIZ UCHUN TANLADIK</span><h2>Eng yaxshi <span>takliflar</span></h2><p>Turli hududlardagi uylar va kvartiralarni ko‘rib chiqing.</p></div>
+          <div class="heading-actions">
+            <button class="outline-btn" id="showAll">Barchasi</button>
+            <button class="outline-btn" id="showFavorites">♡ Sevimlilar <span id="favoriteCount">0</span></button>
+          </div>
+        </div>
+
+        <div class="listing-toolbar">
+          <span id="resultCount">Uylar yuklanmoqda...</span>
+          <select id="sortSelect" aria-label="Saralash">
+            <option value="default">Saralash: standart</option>
+            <option value="low">Narx: arzondan qimmatga</option>
+            <option value="high">Narx: qimmatdan arzonga</option>
+            <option value="new">Yangi e'lonlar</option>
+          </select>
+        </div>
+
+        <div class="property-grid" id="propertyGrid">
+          <article class="property-card">
+            <div class="property-photo"></div>
+            <div class="property-info"><h3>Uy yuklanmoqda...</h3></div>
+          </article>
+        </div>
+        <p class="empty-message" id="emptyMessage" hidden>Bu qidiruv bo‘yicha uy topilmadi. Filtrlarni o‘zgartirib ko‘ring.</p>
+      </div>
+    </section>
+
+    <section class="feature-strip" id="services">
+      <div class="container feature-grid">
+        <div class="feature-item"><span class="feature-icon">⌂</span><div><h3>Keng tanlov</h3><p>Turli narx va hududlardagi uylar.</p></div></div>
+        <div class="feature-item"><span class="feature-icon">✓</span><div><h3>Qulay qidiruv</h3><p>Filtrlar orqali kerakli uyni toping.</p></div></div>
+        <div class="feature-item"><span class="feature-icon">♡</span><div><h3>Sevimlilar</h3><p>Yoqtirgan uylaringizni saqlang.</p></div></div>
+        <div class="feature-item"><span class="feature-icon">☎</span><div><h3>Aloqa</h3><p>Ko‘rish uchun ariza qoldiring.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section map-section">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">MANZILNI TOPING</span><h2>Hududlar <span>xaritada</span></h2><p>O‘zbekistonning asosiy shaharlaridagi uy takliflari.</p></div>
+        </div>
+        <div class="map-layout">
+          <div class="map-copy">
+            <h3>O‘zingizga yaqin hududni tanlang</h3>
+            <p>Hudud nomini tanlasangiz, uylar ro‘yxati shu joy bo‘yicha saralanadi.</p>
+            <div class="city-list">
+              <button class="city-button" data-city="Andijon">Andijon <span>→</span></button>
+              <button class="city-button" data-city="Toshkent">Toshkent <span>→</span></button>
+              <button class="city-button" data-city="Farg‘ona">Farg‘ona <span>→</span></button>
+              <button class="city-button" data-city="Namangan">Namangan <span>→</span></button>
+              <button class="city-button" data-city="Samarqand">Samarqand <span>→</span></button>
+              <button class="city-button" data-city="Buxoro">Buxoro <span>→</span></button>
+            </div>
+          </div>
+          <div class="map-frame">
+            <iframe title="O‘zbekiston xaritasi" src="https://www.openstreetmap.org/export/embed.html?bbox=66.5%2C37.0%2C72.5%2C42.5&layer=mapnik" loading="lazy"></iframe>
+            <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Xaritani kattaroq ko‘rish ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85" alt="Zamonaviy uy interyeri" class="safe-image">
+          <div class="photo-sticker"><strong>ORZU HOUSE</strong><span>Yangi manzilingiz shu yerdan boshlanadi</span></div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">BIZ HAQIMIZDA</span>
+          <h2>Uy tanlashni <span>osonlashtiramiz</span></h2>
+          <p>Orzu House — uy va kvartiralarni qidirish, narxlarni taqqoslash va sotuvchi bilan bog‘lanish uchun yaratilgan demo platforma.</p>
+          <p>Har bir e'londa uy turi, xona soni, maydoni, joylashuvi va narxi ko‘rsatiladi. Sizga mos variantni topib, ko‘rish uchun so‘rov yuborishingiz mumkin.</p>
+          <a href="#properties" class="text-link">Takliflarni ko‘rish →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-banner" id="contact">
+      <div class="container contact-inner">
+        <div><span class="eyebrow light">SIZGA YORDAM BERAMIZ</span><h2>Uy topishga tayyormisiz?</h2><p>Biz bilan bog‘laning yoki o‘zingizga yoqqan uy uchun ko‘rish so‘rovi yuboring.</p></div>
+        <a href="tel:+998901234567" class="btn btn-white">☎ +998 90 123 45 67</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><a href="#home" class="brand footer-brand"><span class="brand-icon">O</span><span>ORZU <b>HOUSE</b><small>UY-JOY PLATFORMASI</small></span></a><p>Orzuingizdagi manzilni biz bilan toping.</p></div>
+      <div><h3>Sahifalar</h3><a href="#home">Bosh sahifa</a><a href="#properties">Uylar</a><a href="#services">Xizmatlar</a><a href="#about">Biz haqimizda</a></div>
+      <div><h3>Aloqa</h3><p>Telefon: +998 90 123 45 67</p><p>Email: info@orzuhouse.uz</p><p>Manzil: O‘zbekiston</p></div>
+    </div>
+    <div class="container copyright">© 2026 ORZU HOUSE. Demo loyiha — e'lonlardagi uylar namuna sifatida keltirilgan.</div>
+  </footer>
+
+  <!-- Uy haqida batafsil -->
+  <div class="modal" id="detailModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="detailModal"></div>
+    <div class="modal-box detail-box" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="detailModal" aria-label="Yopish">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Ariza modal oynasi -->
+  <div class="modal" id="requestModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="requestModal"></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="requestTitle">
+      <button class="modal-close" data-close="requestModal" aria-label="Yopish">×</button>
+      <span class="eyebrow">ORZU HOUSE</span>
+      <h2 id="requestTitle">Uy ko‘rish uchun ariza</h2>
+      <p>Ma'lumotlaringizni qoldiring, siz bilan bog‘lanish uchun foydalaniladi.</p>
+      <form id="requestForm">
+        <input type="hidden" name="property" id="requestProperty">
+        <label>Ism familiya<input name="name" required minlength="3" placeholder="Ismingiz"></label>
+        <label>Telefon raqam<input name="phone" required type="tel" placeholder="+998 90 123 45 67"></label>
+        <label>Izoh<textarea name="message" rows="3" placeholder="Qulay vaqt yoki savolingiz"></textarea></label>
+        <button class="btn submit-btn" type="submit">Ariza yuborish →</button>
+      </form>
+      <p class="form-note">Demo: ariza brauzeringizda saqlanadi. Bu forma sotuvchiga avtomatik yuborilmaydi.</p>
+    </div>
+  </div>
+
+  <!-- Uy sotish modal oynasi -->
+  <div class="modal" id="sellModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="sellModal"></div>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="sellModal" aria-label="Yopish">×</button>
+      <span class="eyebrow">SOTUVCHI UCHUN</span>
+      <h2>Uy sotish bo‘yicha murojaat</h2>
+      <p>Uy haqida qisqacha ma'lumot qoldiring.</p>
+      <form id="sellForm">
+        <label>Ism familiya<input name="name" required minlength="3" placeholder="Ismingiz"></label>
+        <label>Telefon raqam<input name="phone" required type="tel" placeholder="+998 90 123 45 67"></label>
+        <label>Uy manzili<input name="address" required placeholder="Masalan, Andijon shahri"></label>
+        <label>Uy turi<select name="type" required><option value="">Tanlang</option><option>Kvartira</option><option>Hovli</option><option>Yangi uy</option><option>Villa</option></select></label>
+        <button class="btn submit-btn" type="submit">Murojaat yuborish →</button>
+      </form>
+      <p class="form-note">Demo: murojaat ushbu brauzerda saqlanadi.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
